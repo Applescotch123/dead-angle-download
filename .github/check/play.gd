@@ -1,0 +1,70 @@
+extends Node
+# Plays the downloaded game by itself, without a window, on a fresh computer: SNIPERS ONLY with three computers,
+# then THE ESCAPE with three computers, past the camps and the hunter's board, then HOST A GAME, which a second copy
+# of the game joins by address (127.0.0.1), as a friend would. Every line also goes to check.txt.
+
+const PHASES: Array[String] = ["LOBBY", "PREPARE", "CHASE", "RESULTS"]
+
+var _file: FileAccess
+var _good: bool = true
+
+func _ready() -> void:
+	if "--join-check" in OS.get_cmdline_user_args():
+		_join.call_deferred()  # The second copy: the friend who joins.
+		return
+	for word: String in OS.get_cmdline_user_args():
+		if word.begins_with("--extra"):
+			return  # One of the computers: it only plays.
+	_file = FileAccess.open("user://check.txt", FileAccess.WRITE)
+	_run.call_deferred()
+
+func _say(line: String) -> void:
+	_file.store_line("CHECK " + line)
+	_file.flush()
+	printerr("CHECK ", line)
+
+func _wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout
+
+func _run() -> void:
+	_say("%s, version %s, %s" % [OS.get_name(), ProjectSettings.get_setting("application/config/version"), "the finished game" if OS.has_feature("template") else "the editor"])
+	for button: String in ["%Duel", "%Escape"]:
+		get_tree().change_scene_to_file("res://scenes/main/main_menu.tscn")
+		await _wait(1.0)
+		(get_tree().current_scene.get_node(button) as Button).pressed.emit()
+		await _wait(2.5)
+		var play: Node = get_tree().current_scene
+		(play.get_node("Screens/Lobby").get_node("%Ready") as Button).pressed.emit()
+		await _wait(20.0 if button == "%Duel" else 65.0)
+		var game: Object = play.get("game")
+		var people: Array = (play.get("session").get("players") as Dictionary).values()
+		var computers: int = people.filter(func(one: Object) -> bool: return one.get("computer")).size()
+		var phase: String = PHASES[game.get("phase")]
+		_good = _good and phase == "CHASE" and computers >= 3
+		_say("%s: %s, %d players, %d of them computers, %d s left" % [button.trim_prefix("%"), phase, people.size(), computers, roundi(game.get("left"))])
+	Router.asks = OS.get_environment("CI") == "true"  # On a person's own computer this check never asks their router.
+	get_tree().change_scene_to_file("res://scenes/main/main_menu.tscn")
+	await _wait(1.0)
+	var menu: Node = get_tree().current_scene
+	(menu.get_node("%Play") as Button).pressed.emit()
+	await _wait(0.5)
+	(menu.get_node("%Host") as Button).pressed.emit()
+	OS.create_process(OS.get_executable_path(), ["--headless", "--", "--join-check"])
+	await _wait(20.0)
+	var host: Node = get_tree().current_scene
+	var friends: int = (host.get("session").get("players") as Dictionary).values().filter(func(one: Object) -> bool: return not one.get("computer")).size()
+	var said: String = (host.get_node("Screens/Lobby").get_node("%Address") as Label).text.get_slice("\n", 1)
+	_good = _good and friends >= 2
+	_say("HOST A GAME: %d people in the lobby, one joined by address; the lobby says '%s'" % [friends, said])
+	_say("done" if _good else "problem")
+	get_tree().quit()
+
+func _join() -> void:
+	await _wait(1.5)
+	var menu: Node = get_tree().current_scene
+	(menu.get_node("%Play") as Button).pressed.emit()
+	await _wait(0.5)
+	(menu.get_node("%Address") as LineEdit).text = "127.0.0.1"
+	(menu.get_node("%Join") as Button).pressed.emit()
+	await _wait(25.0)
+	get_tree().quit()
