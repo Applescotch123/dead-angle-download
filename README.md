@@ -10,7 +10,7 @@ A first-person game for 2 to 10 players on Mac and Windows, or alone against com
 
 | | |
 |---|---|
-| **[Download for Mac](https://github.com/Applescotch123/dead-angle-download/releases/latest/download/DEAD-ANGLE-mac.zip)** | macOS 13 or newer (Intel Macs: macOS 11 or newer), 98 MB |
+| **[Download for Mac](https://github.com/Applescotch123/dead-angle-download/releases/latest/download/DEAD-ANGLE-mac.zip)** | macOS 13 or newer (Intel Macs: macOS 11 or newer), 99 MB |
 | **[Download for Windows](https://github.com/Applescotch123/dead-angle-download/releases/latest/download/DEAD-ANGLE-windows.zip)** | Windows 10 or 11, 64-bit, 76 MB |
 
 **You need only one of the two, the one for your computer.** The "Source code" files that GitHub adds to every release are not the game: leave them.
