@@ -9,8 +9,8 @@ A first-person game for 2 to 10 players on Mac and Windows, or alone against com
 
 | | |
 |---|---|
-| **[Download for Mac](https://github.com/Applescotch123/dead-angle-download/releases/latest/download/DEAD-ANGLE-mac.zip)** | macOS 13 or newer (Intel Macs: macOS 11 or newer), 68 MB |
-| **[Download for Windows](https://github.com/Applescotch123/dead-angle-download/releases/latest/download/DEAD-ANGLE-windows.zip)** | Windows 10 or 11, 64-bit, 46 MB |
+| **[Download for Mac](https://github.com/Applescotch123/dead-angle-download/releases/latest/download/DEAD-ANGLE-mac.zip)** | macOS 13 or newer (Intel Macs: macOS 11 or newer), 98 MB |
+| **[Download for Windows](https://github.com/Applescotch123/dead-angle-download/releases/latest/download/DEAD-ANGLE-windows.zip)** | Windows 10 or 11, 64-bit, 76 MB |
 
 Free. Every version and what changed: [Releases](https://github.com/Applescotch123/dead-angle-download/releases).
 
@@ -49,11 +49,15 @@ The game asks the host's router to let friends from other homes in by itself. Th
 
 ## The game
 
-- **The runners** climb the tower floor by floor and do its jobs: cut the right wire, open the safe, photograph the ledger. Then they call the helicopter and get out by the roof. Walk, don't run: then you spot the hunter's traps from 4 m.
+- **The runners** climb the tower floor by floor and do its jobs: cut the right wire, find the wrong sum, turn two keys at once, open the safe. Then they call the helicopter and get out by the roof. Walk, don't run: then you spot the hunter's traps from 4 m.
 - **The hunter** watches from a window across the street, with a rifle and a few bullets. They move between windows, switch the lights, lock doors, and set traps in the first half minute.
 - **The rat:** one runner may secretly help the hunter.
 - **SNIPERS ONLY:** everybody has a rifle, in a dark quarter of the city. The last one standing wins.
 - **Alone:** **THE ESCAPE** and **SNIPERS ONLY** on the first screen start a game against computers.
+
+- **New here?** **LEARN TO PLAY** on the first screen: eight short stages, back and forth with the arrow keys.
+- **Everything is unlocked** in this version: every outfit, accessory, ashtray and rifle hangs in the **WARDROBE**, under YOURS.
+- **Voices:** hold **V** to talk. **SETTINGS, VOICE**; on a Mac, first click **SWITCH IT ON** there.
 
 **SETTINGS** lists every key. Settings, coins and clothes stay on your computer.
 
