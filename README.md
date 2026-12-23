@@ -1,4 +1,5 @@
-<p align="center"><img src="docs/hunter-at-dawn.jpg" width="100%" alt="The hunter's view at dawn: a rifle on a window ledge, art deco towers rising out of a sea of clouds"></p>
+<p align="center"><img src="docs/the-hunters-window.jpg" width="100%" alt="The hunter's window: a rifle with a golden dragon round its scope, a red night, a great moon between art deco towers, and the lit tower the others have to climb"></p>
+<p align="center"><img src="docs/snipers-only.jpg" width="49.5%" alt="Snipers Only: a blue night, a rifle at an open window, a clock tower and hundreds of windows somebody may stand behind"> <img src="docs/the-sit-down.jpg" width="49.5%" alt="The sit-down: the crew round a green table in a dark room, asking each other who the rat is"></p>
 
 # DEAD ANGLE
 
@@ -11,6 +12,8 @@ A first-person game for 2 to 10 players on Mac and Windows, or alone against com
 |---|---|
 | **[Download for Mac](https://github.com/Applescotch123/dead-angle-download/releases/latest/download/DEAD-ANGLE-mac.zip)** | macOS 13 or newer (Intel Macs: macOS 11 or newer), 98 MB |
 | **[Download for Windows](https://github.com/Applescotch123/dead-angle-download/releases/latest/download/DEAD-ANGLE-windows.zip)** | Windows 10 or 11, 64-bit, 76 MB |
+
+**You need only one of the two, the one for your computer.** The "Source code" files that GitHub adds to every release are not the game: leave them.
 
 Free. Every version and what changed: [Releases](https://github.com/Applescotch123/dead-angle-download/releases).
 
