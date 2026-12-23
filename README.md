@@ -14,7 +14,7 @@ A first-person game for 2 to 10 players on Mac and Windows, or alone against com
 
 Free. Every version and what changed: [Releases](https://github.com/Applescotch123/dead-angle-download/releases).
 
-[![Plays on Windows and Mac](https://github.com/Applescotch123/dead-angle-download/actions/workflows/check.yml/badge.svg)](https://github.com/Applescotch123/dead-angle-download/actions/workflows/check.yml) Each new version is downloaded, started and played by itself on a fresh Windows PC and a fresh Mac: both games, and a game hosted and joined by address.
+[![Plays on Windows and Mac](https://github.com/Applescotch123/dead-angle-download/actions/workflows/check.yml/badge.svg)](https://github.com/Applescotch123/dead-angle-download/actions/workflows/check.yml) Each new version is downloaded, started and played by itself on a fresh Windows PC and a fresh Mac: both games, and a game that others join by address and by code.
 
 ## Open it
 
@@ -22,30 +22,29 @@ Free. Every version and what changed: [Releases](https://github.com/Applescotch1
 1. Double-click the zip, then move **DEAD ANGLE** to your Applications folder.
 2. Double-click it. The first time, macOS stops it, because the game is not signed by Apple yet. Click **Done**.
 3. Open **System Settings → Privacy & Security**, scroll down to "DEAD ANGLE was blocked" and click **Open Anyway**. Confirm with your password. From then on it opens with a double-click.
-4. If macOS asks whether the game may find devices on your local network, or accept incoming connections, click **Allow**. Friends need that to join you.
+4. If macOS asks whether the game may find devices on your local network, that is for friends in your own home: **Allow** lets you find each other.
 
 **Windows**
 1. Right-click the zip, **Extract All**, **Extract**. Started from inside the zip, the game cannot find its files.
 2. Open the **DEAD ANGLE** folder and double-click **DEAD ANGLE.exe**.
 3. The first time, Windows says "Windows protected your PC", because the game is not signed yet. Click **More info**, then **Run anyway**.
-4. When you host a game, Windows asks whether the game may use the network. Tick **Private networks** and click **Allow access**. Friends need that to join you.
+4. If Windows asks whether the game may use the network, that is for friends in your own home: **Allow access** lets them find you.
 
 ## Play together
 
 1. Everybody: **PLAY WITH FRIENDS**. Everybody needs the same version: the game says so if not.
-2. One of you: **HOST A GAME**. The lobby shows the address to send. **COPY** puts it on the clipboard.
-3. The others: paste it under **ADDRESS OF THE HOST** and click **JOIN**.
+2. One of you, on Mac or Windows: **HOST A GAME**. The lobby shows a **code of six letters**. **COPY** puts it on the clipboard: send it to the others.
+3. The others: type it under **YOUR FRIEND'S CODE** and click **JOIN**. The code stays the same, so next time JOIN is enough.
 
-The game asks the host's router to let friends from other homes in by itself. The lobby tells the host how that went:
+No router settings, no account and no other program. Mac and Windows play together, and anybody can be the host.
 
-| The lobby says | What it means |
-|---|---|
-| Friends join with 81.… | Send that address: anybody can join, from anywhere. |
-| Friends at home join with 192.168.… | Friends on the same Wi-Fi can join with it. For friends elsewhere, see below. |
+**Somebody cannot get in?**
+- The host has to be in their lobby or in a game, and everybody needs the same version.
+- Let somebody else host. A phone's hotspot, a school or an office often lets nobody in.
+- Switch off a VPN while you play.
+- On the same Wi-Fi the game appears in the list by itself, without a code.
 
-**Friends from other homes cannot join?** Two ways, the same as in most games without servers:
-- **Port forwarding:** in your router's settings, send **port 24545 (UDP)** to your computer. Friends then join with your internet address.
-- **Tailscale** (free, for Mac and Windows, [tailscale.com](https://tailscale.com)): everybody installs it and joins the same network. Friends join with the host's Tailscale address, which begins with 100. This also works when your internet provider shares one address among many homes.
+**How it works:** the two games find each other over a small public message service ([ntfy.sh](https://ntfy.sh)). It sees only locked notes that nobody can read without the code. After that they talk directly to each other, without a server in between. So whoever joins you can see your internet address, as in most games without servers: give your code only to people you know.
 
 ## The game
 
