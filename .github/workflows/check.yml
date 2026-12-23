@@ -5,6 +5,10 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Which one (v0.24.1). Empty: the newest"
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -21,9 +25,10 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.event.release.tag_name || inputs.version }}
         run: |
           if [ "$RUNNER_OS" = "Windows" ]; then NAME=DEAD-ANGLE-windows.zip; else NAME=DEAD-ANGLE-mac.zip; fi
-          gh release download --repo "$GITHUB_REPOSITORY" --pattern "$NAME" --dir download
+          gh release download $VERSION --repo "$GITHUB_REPOSITORY" --pattern "$NAME" --dir download
           if [ "$RUNNER_OS" = "Windows" ]; then 7z x -y -bso0 -ogame "download/$NAME"; else mkdir game && (cd game && unzip -q "../download/$NAME"); fi
       - name: Play both games with computers, then host a game that two more copies join, by address and by code
         shell: bash

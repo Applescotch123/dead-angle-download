@@ -31,11 +31,12 @@ Free. Every version and what changed: [Releases](https://github.com/Applescotch1
 1. Right-click the zip, **Extract All**, **Extract**. Started from inside the zip, the game cannot find its files.
 2. Open the **DEAD ANGLE** folder and double-click **DEAD ANGLE.exe**.
 3. The first time, Windows says "Windows protected your PC", because the game is not signed yet. Click **More info**, then **Run anyway**.
-4. If Windows asks whether the game may use the network, that is for friends in your own home: **Allow access** lets them find you.
+4. The very first start takes longer: behind the closed lift doors the game gets everything ready for your computer, once. Later starts are quick.
+5. If Windows asks whether the game may use the network, that is for friends in your own home: **Allow access** lets them find you.
 
 ## Play together
 
-1. Everybody: **PLAY WITH FRIENDS**. Everybody needs the same version: the game says so if not.
+1. Everybody: **PLAY WITH FRIENDS**. Everybody needs the same version (0.24.0 and 0.24.1 play together): the game says so if not.
 2. One of you, on Mac or Windows: **HOST A GAME**. The lobby shows a **code of six letters**. **COPY** puts it on the clipboard: send it to the others.
 3. The others: type it under **YOUR FRIEND'S CODE** and click **JOIN**. The code stays the same, so next time JOIN is enough.
 
