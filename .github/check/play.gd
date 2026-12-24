@@ -1,6 +1,6 @@
 extends Node
 # Plays the downloaded game by itself, without a window, on a fresh computer: SNIPERS ONLY with three computers,
-# then THE ESCAPE with three computers, past the camps and the hunter's board, then HOST A GAME, which two more copies
+# then THE ESCAPE with three computers, past the sniper's windows and the trap board, then HOST A GAME, which two more copies
 # of the game join as friends would: one by address (127.0.0.1), one by the code in the lobby. Every line also goes to check.txt.
 
 const PHASES: Array[String] = ["LOBBY", "PREPARE", "CHASE", "RESULTS"]
@@ -38,7 +38,7 @@ func _run() -> void:
 		await _wait(2.5)
 		var play: Node = get_tree().current_scene
 		(play.get_node("Screens/Lobby").get_node("%Ready") as Button).pressed.emit()
-		await _wait(20.0 if button == "%Duel" else 65.0)
+		await _wait(35.0 if button == "%Duel" else 75.0)  # Snipers Only begins after 20 s, THE ESCAPE after 50.
 		var game: Object = play.get("game")
 		var people: Array = (play.get("session").get("players") as Dictionary).values()
 		var computers: int = people.filter(func(one: Object) -> bool: return one.get("computer")).size()
