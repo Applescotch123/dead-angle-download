@@ -1,5 +1,5 @@
 <p align="center"><img src="docs/the-snipers-window.jpg" width="100%" alt="The sniper's window: a rifle with a golden dragon round its scope, a red night, a great moon between art deco towers, and the lit tower the others have to climb"></p>
-<p align="center"><img src="docs/snipers-only.jpg" width="49.5%" alt="Snipers Only: a blue night, a rifle at an open window, a clock tower and hundreds of windows somebody may stand behind"> <img src="docs/the-meeting.jpg" width="49.5%" alt="The meeting: the runners round a green table in a dark room, asking each other who the rat is"></p>
+<p align="center"><img src="docs/snipers-only.jpg" width="49.5%" alt="Snipers Only: a blue night, a rifle at an open window, a clock tower and hundreds of windows somebody may stand behind"> <img src="docs/the-meeting.jpg" width="49.5%" alt="The meeting, seen by the rat: the others sit round a green table and ask where you were. Click an answer, or write one"></p>
 
 # DEAD ANGLE
 
@@ -10,14 +10,14 @@ A first-person game for 2 to 10 players on Mac and Windows, or alone against com
 
 | | |
 |---|---|
-| **[Download for Mac](https://github.com/Applescotch123/dead-angle-download/releases/latest/download/DEAD-ANGLE-mac.zip)** | macOS 13 or newer (Intel Macs: macOS 11 or newer), 114 MB |
-| **[Download for Windows](https://github.com/Applescotch123/dead-angle-download/releases/latest/download/DEAD-ANGLE-windows.zip)** | Windows 10 or 11, 64-bit, 92 MB |
+| **[Download for Mac](https://github.com/Applescotch123/dead-angle-download/releases/latest/download/DEAD-ANGLE-mac.zip)** | macOS 13 or newer (Intel Macs: macOS 11 or newer), 139 MB |
+| **[Download for Windows](https://github.com/Applescotch123/dead-angle-download/releases/latest/download/DEAD-ANGLE-windows.zip)** | Windows 10 or 11, 64-bit, 116 MB |
 
 **You need only one of the two, the one for your computer.** The "Source code" files that GitHub adds to every release are not the game: leave them.
 
 Free. Every version and what changed: [Releases](https://github.com/Applescotch123/dead-angle-download/releases).
 
-[![Plays on Windows and Mac](https://github.com/Applescotch123/dead-angle-download/actions/workflows/check.yml/badge.svg)](https://github.com/Applescotch123/dead-angle-download/actions/workflows/check.yml) Each new version is downloaded, started and played by itself on a fresh Windows PC and a fresh Mac: both games, and a game that others join by address and by code.
+[![Plays on Windows and Mac](https://github.com/Applescotch123/dead-angle-download/actions/workflows/check.yml/badge.svg)](https://github.com/Applescotch123/dead-angle-download/actions/workflows/check.yml) Each new version is downloaded, started and played by itself, on a fresh Windows PC and on a Mac: both games, and a game that others join by address and by code.
 
 ## Open it
 
@@ -50,18 +50,21 @@ No router settings, no account and no other program. Mac and Windows play togeth
 
 **How it works:** the two games find each other over a small public message service ([ntfy.sh](https://ntfy.sh)). It sees only locked notes that nobody can read without the code. After that they talk directly to each other, without a server in between. So whoever joins you can see your internet address, as in most games without servers: give your code only to people you know.
 
-## The game in one picture
+## The game in four pictures
 
-<p align="center"><img src="docs/the-game.jpg" width="100%" alt="The whole game in one picture. Runners: do three jobs each, two first and then the locked one, get the key, call the helicopter, fly away. The sniper shoots you in the light, not in the dark. The rat is one of the runners and calls the sniper with a red phone. At the meeting you vote the rat out. Runners win if half of them fly away. Sniper and rat win if the time is up, or if the rat flies too."></p>
+<p align="center"><img src="docs/the-game.jpg" width="100%" alt="The game in four pictures. 1: runners climb the hotel and do jobs. 2: the sniper shoots at them from across the street. 3: the rat is a runner who secretly helps the sniper. Vote it out! 4: fly away in time, without the rat. If not, the sniper wins."></p>
 
-- **Runners:** everybody has three jobs of their own, gold on their map: two first, then the last one. Then get the key out of a safe, unlock the radio on the top floor with it, and the helicopter comes to the roof.
-- **Sniper:** watches from a window across the street. Sees you in the light, not in the dark. Switches lights, locks doors, sets traps. A hit costs you time, nobody dies.
-- **Rat:** one runner secretly helps the sniper, drawn by chance every round. A little phone waits on a wall somewhere, and whoever has it can call the sniper: so be careful whom you tell where you go. Press the MEETING button, talk or write, and vote. If the rat flies with you, the rat wins.
+- **Runners:** everybody has three jobs of their own. A list at the upper left says which comes next, and a gold sign shows the way. Then get the key out of a safe, call the helicopter at the radio on the top floor, and fly away from the roof.
+- **Sniper:** watches from a window across the street. Sees you in the light, not in the dark. Looks at a floor and lights it or locks its doors, and has traps. A hit costs you time, nobody dies.
+- **Rat:** one runner secretly helps the sniper, drawn by chance every round. A little phone waits on a wall somewhere, and only the rat can take it: it calls the sniper, the two talk, and nobody else hears it. So be careful whom you tell where you go. Press the MEETING button, talk or write, and vote. If the rat flies with you, the rat wins.
+- **Rooms you learn by heart:** every room is one of a New York family's businesses, with a name over the door. Jobs move every round, rooms do not.
 - **Voices:** hold **V** to talk. You hear only who is near you. **SETTINGS, VOICE**; on a Mac, first click **SWITCH IT ON** there.
 - **SNIPERS ONLY:** everybody has a rifle, in a dark city. The last one standing wins.
-- **Alone:** **THE ESCAPE** and **SNIPERS ONLY** on the first screen start a game against computers.
-- **New here?** **TUTORIAL** on the first screen: RUNNER, about 6 minutes, or SNIPER, about 3. It waits for you at every step.
+- **Alone:** **THE ESCAPE** and **SNIPERS ONLY** on the first screen start a game against computers. In THE ESCAPE you may also choose **PLAY AS RAT**.
+- **New here?** **TUTORIAL** on the first screen: four pictures, then RUNNER, about 6 minutes, SNIPER, about 3, or RAT. It waits for you at every step.
 - **Everything is unlocked** in this version: every outfit, accessory, ashtray and rifle hangs in the **WARDROBE**, under YOURS.
+
+<p align="center"><img src="docs/the-rooms.jpg" width="100%" alt="Six of the rooms: the bar, the star room, the ballroom, the jazz club, the boss's office and the pawn shop"></p>
 
 **SETTINGS** lists every key. Settings, coins and clothes stay on your computer.
 
