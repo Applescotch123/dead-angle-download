@@ -1,0 +1,33 @@
+name: The paints' names
+# Started by hand before a version goes out, while it is still a draft: see .github/check/names.gd.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Which one (v0.29.3). It may still be a draft"
+        required: true
+permissions:
+  contents: write  # Drafts can only be read by whoever may write. Nothing is written here.
+jobs:
+  names:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the game and the engine it was made with
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          curl -sSfL -o engine.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip &
+          gh release download "$VERSION" --repo "$GITHUB_REPOSITORY" --pattern DEAD-ANGLE-windows.zip --dir download
+          wait %1
+          unzip -q engine.zip -d engine && unzip -q download/DEAD-ANGLE-windows.zip -d game
+          command -v xvfb-run || (sudo apt-get update -qq && sudo apt-get install -y -qq xvfb)
+      - name: Draw everything once
+        run: |
+          printf '[autoload]\nNames="*%s"\n' "$PWD/.github/check/names.gd" > "game/DEAD ANGLE/override.cfg"
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 600 xvfb-run -a engine/Godot_v4.7.2-stable_linux.x86_64 --main-pack "game/DEAD ANGLE/DEAD ANGLE.pck" --rendering-driver opengl3 --audio-driver Dummy --windowed --resolution 320x200 > run.txt 2>&1 || true
+          grep -E "SCRIPT ERROR|SHADER ERROR" run.txt | sort | uniq -c | head -20 || true
+          grep -E "^NAME" run.txt
+          grep -q "^NAMES" run.txt
